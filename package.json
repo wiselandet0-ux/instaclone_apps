@@ -1,0 +1,26 @@
+{
+  "name": "INSTACLONE",
+  "version": "1.0.0",
+  "description": "INSTACLONE social video prototype with a local backend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node frontend-server.js",
+    "backend": "node server.js",
+    "frontend": "node frontend-server.js",
+    "test": "node --test test/**/*.test.js",
+    "check": "node --check app.js && node --check server.js && node --check frontend-server.js && node --check scripts/build.js",
+    "build": "node scripts/build.js",
+    "db:migrate": "node scripts/migrate.js"
+  },
+  "keywords": [
+    "social",
+    "video",
+    "haiti",
+    "prototype"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}

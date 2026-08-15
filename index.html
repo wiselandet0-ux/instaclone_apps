@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instaclone — réseau social</title>
+    <meta name="description" content="Instaclone, une plateforme sociale créative avec Mode Mock et outils créateurs." />
+    <meta property="og:title" content="Instaclone" />
+    <meta property="og:description" content="Partagez vos instants et soutenez les créateurs." />
+    <link rel="stylesheet" href="styles.css?v=11" />
+  </head>
+  <body class="auth-locked">
+    <div class="app-shell">
+      <aside class="rail" aria-label="Navigation principale">
+        <div class="brand"><span class="insta-logo" aria-hidden="true"><i></i></span><strong>Instaclone</strong></div>
+        <nav>
+          <button class="nav-item active" data-view="feed">Accueil</button>
+          <button class="nav-item" data-view="reels">Reels</button>
+          <button class="nav-item" data-view="discover">Explorer</button>
+          <button class="nav-item" data-view="shop">Shop</button>
+          <button class="nav-item" data-view="create">Créer</button>
+          <button class="nav-item" data-view="messages">Messages</button>
+          <button class="nav-item" data-view="notifications">Notifications</button>
+          <button class="nav-item" data-view="profile">Profil</button>
+          <button class="nav-item" data-view="verified">Verified</button>
+          <button class="nav-item creator-only" data-view="monetization">Monétisation</button>
+          <button class="nav-item admin-only" data-view="admin">Admin</button>
+        </nav>
+      </aside>
+
+      <main class="stage">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Partagez vos instants</p>
+            <h1>Instaclone</h1>
+          </div>
+          <label class="search-box">
+            <span>Rechercher</span>
+            <input id="searchInput" type="search" placeholder="Utilisateurs, publications, hashtags" />
+          </label>
+          <div class="top-actions">
+            <span class="backend-status" id="backendStatus">Connexion...</span>
+            <button class="ghost-action" id="authButton">Connexion</button>
+            <button class="primary-mini" id="quickUploadButton">Créer</button>
+          </div>
+        </header>
+
+        <section class="auth-panel" id="authPanel" aria-labelledby="authTitle">
+          <div class="auth-heading">
+            <h2 id="authTitle">Connectez-vous à Instaclone</h2>
+            <small id="authStatus" role="status">Compte démo : wisiestar / rozla123. Admin : admin / admin123.</small>
+          </div>
+          <label class="mock-toggle"><input id="mockModeToggle" type="checkbox" /> Mode mock (API offline)</label>
+          <form id="loginForm" class="auth-form" novalidate>
+            <label>Identifiant ou email<input id="authName" name="username" autocomplete="username" required minlength="3" placeholder="wisiestar" /></label>
+            <label>Mot de passe<span class="password-control"><input id="authPassword" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Votre mot de passe" /><button id="togglePasswordButton" type="button" aria-label="Afficher le mot de passe" aria-pressed="false">◉</button></span></label>
+            <label class="remember-toggle"><input id="rememberMe" type="checkbox" checked /> Se souvenir de moi</label>
+            <p class="form-error" id="loginError" aria-live="polite"></p>
+            <div class="network-error is-hidden" id="networkError" role="alert"><strong>Connexion au serveur impossible</strong><span>Le serveur ne répond pas actuellement. Vous pouvez continuer avec le Mode Mock pour tester la démonstration.</span><button id="activateMockButton" class="ghost-action" type="button">Activer le Mode Mock</button></div>
+            <button class="primary-action compact" id="loginButton" type="submit">Se connecter</button>
+            <button class="text-action" id="forgotPasswordButton" type="button">Mot de passe oublié ?</button>
+            <p>Pas encore de compte ? <button class="text-action" id="showRegisterButton" type="button">Créer un compte</button></p>
+          </form>
+          <form id="registerForm" class="auth-form is-hidden" novalidate>
+            <label>Identifiant<input id="registerName" name="username" autocomplete="username" required minlength="3" pattern="[A-Za-z0-9_]+" placeholder="wisiestar" /></label>
+            <label>Nom affiché / Wisie Star<input id="registerDisplayName" name="displayName" autocomplete="name" required minlength="2" placeholder="Votre nom affiché" /></label>
+            <label>Adresse e-mail<input id="registerEmail" name="email" type="email" autocomplete="email" required placeholder="vous@exemple.com" /></label>
+            <label>Mot de passe<input id="registerPassword" name="password" type="password" autocomplete="new-password" required minlength="6" placeholder="6 caractères minimum" /></label>
+            <label>Confirmer le mot de passe<input id="registerPasswordConfirm" name="passwordConfirm" type="password" autocomplete="new-password" required minlength="6" placeholder="Répétez votre mot de passe" /></label>
+            <p class="form-error" id="registerError" aria-live="polite"></p>
+            <button class="primary-action compact" id="registerButton" type="submit">Créer mon compte</button>
+            <button class="text-action" id="showLoginButton" type="button">Retour à la connexion</button>
+          </form>
+        </section>
+
+        <section class="stories-band">
+          <button class="story add-story" id="addStoryButton"><span>+</span><small>Votre story</small></button>
+          <div class="stories" id="storiesList"></div>
+        </section>
+
+        <section class="view active-view feed-layout" id="feed">
+          <article class="phone-frame">
+            <div class="feed-tabs">
+              <button class="scope-button" data-scope="following">Abonnements</button>
+              <button class="scope-button active" data-scope="for-you">Pour vous</button>
+              <button class="scope-button" data-scope="reels">Reels</button>
+            </div>
+            <div class="post-card" id="postCard">
+              <div id="mediaMount" class="media-mount"></div>
+              <div class="post-overlay">
+                <div>
+                  <strong id="postUser">@instaclone</strong>
+                  <small id="postCaption">Chargement du fil...</small>
+                </div>
+                <button class="follow-chip" id="followButton">Suivre</button>
+              </div>
+              <div class="action-stack">
+                <button class="action-button" id="likeButton"><span>J’aime</span><strong id="likeCount">0</strong></button>
+                <button class="action-button" id="commentButton"><span>Commenter</span><strong id="commentCount">0</strong></button>
+                <button class="action-button" id="shareButton"><span>Partager</span><strong id="shareCount">0</strong></button>
+              </div>
+            </div>
+          </article>
+
+          <aside class="side-panel">
+            <section class="panel-section">
+              <div class="section-title"><h2>Publications récentes</h2><button id="loadMoreButton">Voir plus</button></div>
+              <div class="mini-feed" id="miniFeed"></div>
+            </section>
+            <section class="panel-section">
+              <div class="section-title"><h2>Commentaires</h2><span id="activePostTitle"></span></div>
+              <div class="comments" id="commentsList"></div>
+              <form class="inline-form" id="commentForm">
+                <input id="commentText" type="text" placeholder="Ajouter un commentaire" />
+                <button class="primary-action compact">Publier</button>
+              </form>
+            </section>
+          </aside>
+        </section>
+
+        <section class="view" id="reels">
+          <div class="grid-head"><h2>Reels</h2><button class="primary-action compact" data-view-jump="create">Nouveau reel</button></div>
+          <div class="discover-grid" id="reelsGrid"></div>
+        </section>
+
+        <section class="view" id="discover">
+          <div class="grid-head"><h2>Explorer</h2><span id="searchSummary"></span></div>
+          <div class="people-grid" id="peopleGrid"></div>
+          <div class="discover-grid" id="discoverGrid"></div>
+        </section>
+
+        <section class="view" id="create">
+          <div class="creator-studio">
+            <div class="upload-preview" id="uploadPreview">
+              <img src="assets/studio.png" alt="Preview" />
+            </div>
+            <form class="studio-controls" id="postForm">
+              <h2>Créer une publication</h2>
+              <input id="postTitle" type="text" placeholder="Titre" required />
+              <textarea id="postBody" rows="3" placeholder="Légende"></textarea>
+              <input id="postTags" type="text" placeholder="Tags : voyage, musique, cuisine" />
+              <input id="postSound" type="text" placeholder="Son / musique" />
+              <select id="postType">
+                <option value="post">Publication</option>
+                <option value="reel">Reel vidéo</option>
+              </select>
+              <label class="file-picker">
+                <span>Choisir une photo ou une vidéo (MP4, WebM, MOV)</span>
+                <input id="mediaFile" type="file" accept="image/*,video/*" />
+              </label>
+              <label class="toggle-line"><input id="isPublic" type="checkbox" checked /> Publication publique</label>
+              <button class="primary-action">Partager</button>
+              <small id="publishStatus"></small>
+            </form>
+          </div>
+        </section>
+
+        <section class="view" id="messages">
+          <div class="message-shell">
+            <div class="message-list" id="messageList"></div>
+            <form class="message-compose" id="messageForm">
+              <input id="messageTo" type="text" placeholder="Nom d’utilisateur ou identifiant" value="dance509" />
+              <input id="messageText" type="text" placeholder="Écrivez votre message" />
+              <button class="primary-action compact">Envoyer</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="view" id="notifications">
+          <div class="grid-head"><h2>Notifications</h2><button id="markReadButton">Tout marquer comme lu</button></div>
+          <p class="notification-intro">Retrouvez vos mentions J’aime, commentaires et nouveaux abonnés.</p>
+          <div class="notification-list" id="notificationList"></div>
+        </section>
+
+        <section class="view" id="profile">
+          <div class="profile-card">
+            <img id="profileAvatar" src="assets/avatar-3.png" alt="Avatar" />
+            <h2 id="profileName">@guest</h2>
+            <p id="profileBio">Connectez-vous pour voir votre profil.</p>
+            <div class="stats">
+              <strong id="profileFollowers">0<span>Abonnés</span></strong>
+              <strong id="profileFollowing">0<span>Abonnements</span></strong>
+              <strong id="profilePosts">0<span>Publications</span></strong>
+            </div>
+          </div>
+          <form class="profile-edit" id="profileForm">
+            <input id="editDisplayName" type="text" placeholder="Nom affiché" />
+            <textarea id="editBio" rows="3" placeholder="Bio"></textarea>
+            <label class="file-picker"><span>Changer la photo de profil</span><input id="avatarFile" type="file" accept="image/*" /></label>
+            <button class="primary-action compact">Enregistrer</button>
+          </form>
+          <button class="ghost-action profile-logout" id="profileLogoutButton" type="button">Se déconnecter</button>
+          <div class="discover-grid" id="profilePostsGrid"></div>
+        </section>
+
+        <section class="view" id="verified">
+          <section class="panel-section monetization-card">
+            <p class="eyebrow">Instaclone Verified</p><h2>Faites reconnaître votre identité créative</h2>
+            <p>Badge bleu, statistiques avancées, priorité dans les commentaires et outils créateurs premium.</p>
+            <div id="verifiedPlan"></div><button id="subscribeVerifiedButton" class="primary-action" type="button">S’abonner</button><p id="verifiedStatus" class="muted" role="status"></p>
+          </section>
+        </section>
+
+        <section class="view" id="shop">
+          <div class="grid-head"><h2>Shop</h2><label class="search-box"><span>Rechercher</span><input id="shopSearch" type="search" placeholder="Produits et créateurs" /></label></div>
+          <p id="shopStatus" class="muted">Découvrez les sélections des créateurs.</p><div id="shopGrid" class="shop-grid"></div>
+        </section>
+
+        <section class="view" id="monetization">
+          <div class="grid-head"><h2>Monétisation</h2><button id="withdrawButton" type="button">Demander un retrait</button></div>
+          <p id="monetizationStatus" class="muted">Revenus simulés — Mode Démonstration.</p><div id="monetizationStats" class="admin-stats"></div>
+          <section class="panel-section"><h2>Soutenir un créateur</h2><p>Les paiements sont simulés en Mode Démonstration.</p><div class="tip-actions"><button data-tip="1">$1</button><button data-tip="2">$2</button><button data-tip="5">$5</button><button data-tip="10">$10</button></div></section>
+        </section>
+
+        <section class="view" id="notfound">
+          <section class="panel-section monetization-card"><p class="eyebrow">Erreur 404</p><h2>Page introuvable</h2><p>Cette page n’existe pas ou n’est plus disponible.</p><button id="notFoundHomeButton" class="primary-action" type="button">Retour à l’accueil</button></section>
+        </section>
+
+        <section class="view" id="admin">
+          <div class="grid-head"><h2>Administration</h2><button id="refreshAdminButton">Actualiser</button></div>
+          <div class="admin-stats" id="adminStats"></div>
+          <div class="admin-columns">
+            <section class="panel-section"><h2>Utilisateurs</h2><div id="adminUsers"></div></section>
+            <section class="panel-section"><h2>Publications</h2><div id="adminPosts"></div></section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="story-dialog" id="storyDialog">
+      <div id="storyViewer"></div>
+      <button class="primary-action compact" id="closeStoryButton">Fermer</button>
+    </dialog>
+
+    <script src="services/storage-service.js"></script>
+    <script src="services/monetization-engine.js"></script>
+    <script src="services/mock-service.js"></script>
+    <script src="app.js?v=13"></script>
+  </body>
+</html>
